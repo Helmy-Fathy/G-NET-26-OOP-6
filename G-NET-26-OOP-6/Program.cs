@@ -130,6 +130,45 @@ namespace G_NET_26_OOP_6
             #endregion
             #endregion
 
+            #region Part 02 : Practical (Extending the Movie Ticket Booking System)
+            Cinema cinema = new Cinema("CineMax", "Sony 4K");
+            cinema.OpenCinema();
+
+            // Ticket t = new Ticket("Test", 100);  // ERROR: Cannot create instance of abstract type 'Ticket'
+            // (a) Abstract class => compiler prevents plain Ticket instantiation
+            Console.WriteLine("\n // Ticket t = new Ticket(\"Test\", 100);  // ERROR: Cannot create instance of abstract type 'Ticket'");
+
+            StandardTicket standard = new StandardTicket("Inception", 80m, "A5");
+            VIPTicket vip = new VIPTicket("Avengers", 200m, true);
+            IMAXTicket imax = new IMAXTicket("Dune", 100m, true);  // 100 + 30 (3D) = 130
+
+            standard.Book();
+            vip.Book();
+            imax.Book();
+
+            cinema.AddTicket(standard);
+            cinema.AddTicket(vip);
+            cinema.AddTicket(imax);
+
+            cinema.PrintAllTickets();
+
+            Console.WriteLine("\n--- Polymorphism: Final Price per Ticket ---");
+            Ticket[] tickets = { standard, vip, imax };
+
+            foreach (Ticket t in tickets)
+            {
+                Console.WriteLine($"{t.GetType().Name} => Final Price: {t.FinalPrice():F2}");
+            }
+
+            Console.WriteLine("\n--- Extension Method: Receipt ---");
+            Console.WriteLine(vip.ToReceipt());      
+
+            Console.WriteLine("\n--- Extension Method: Total Revenue ---");
+            Console.WriteLine($"Total Revenue: {tickets.TotalRevenue():F2}\n");  
+
+            cinema.CloseCinema();
+            #endregion
+
         }
     }
 }
